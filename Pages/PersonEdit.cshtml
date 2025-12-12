@@ -1,0 +1,63 @@
+﻿@page "{id:int}"
+@model AspRazorPagesP33.Pages.PersonEditModel
+@{
+}
+
+<h2>Edit Person</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Person.Id" />
+
+    <div class="form-group">
+        <label asp-for="Person.Name"></label>
+        <input asp-for="Person.Name" class="form-control" />
+        <span asp-validation-for="Person.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Person.Description"></label>
+        <textarea asp-for="Person.Description" class="form-control"></textarea>
+        <span asp-validation-for="Person.Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Person.Email"></label>
+        <input asp-for="Person.Email" class="form-control" />
+        <span asp-validation-for="Person.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Person.Birthday"></label>
+        <input asp-for="Person.Birthday" type="date" class="form-control" />
+        <span asp-validation-for="Person.Birthday" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        @if (!string.IsNullOrEmpty(Model.Person.AvatarPath))
+        {
+            <img src="@Model.Person.AvatarPath" alt="Avatar" style="max-height:120px;" />
+        }
+    </div>
+    <div class="form-group">
+        <label>Новий аватар</label>
+        <input type="file" asp-for="AvatarFile" accept="image/*" class="form-control" />
+        <span class="text-danger" asp-validation-for="AvatarFile"></span>
+    </div>
+
+    <div class="mb-2">
+        @if (!string.IsNullOrEmpty(Model.Person.ResumePath))
+        {
+            <a href="@Model.Person.ResumePath" target="_blank">Текущее резюме</a>
+        }
+    </div>
+    <div class="form-group">
+        <label>Нове резюме (PDF/DOCX)</label>
+        <input type="file" asp-for="ResumeFile" accept=".pdf,.doc,.docx" class="form-control" />
+        <span class="text-danger" asp-validation-for="ResumeFile"></span>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-page="/Persons" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

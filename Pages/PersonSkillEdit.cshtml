@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model AspRazorPagesP33.Pages.PersonSkillEditModel
+@{
+}
+
+<h2>Edit Skill</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Skill.Id" />
+    <div class="form-group">
+        <label asp-for="Skill.Title"></label>
+        <input asp-for="Skill.Title" class="form-control" />
+        <span asp-validation-for="Skill.Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Skill.Level"></label>
+        <input asp-for="Skill.Level" min="0" max="100" step="1" class="form-control" />
+        <span asp-validation-for="Skill.Level" class="text-danger"></span>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" asp-page="/PersonSkills" asp-route-id="@Model.PersonId">Cancel</a>
+    </div>
+</form>
